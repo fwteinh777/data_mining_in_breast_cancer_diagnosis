@@ -4,12 +4,12 @@ import numpy as np
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-
+import matplotlib.pyplot as plt
 from sklearn.metrics import recall_score
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import precision_score
 from sklearn.metrics import f1_score
-from sklearn.metrics import confusion_matrix
+from sklearn.metrics import ConfusionMatrixDisplay
 from sklearn.metrics import classification_report
 
 
@@ -64,6 +64,8 @@ print("\nKNN Results")
 print("Recall:", recall_score(y_test, y_pred))
 print("Precision:", precision_score(y_test, y_pred, zero_division=0))
 print("F1 Score:", f1_score(y_test, y_pred, zero_division=0))
-print("\nConfusion Matrix:")
-print(confusion_matrix(y_test, y_pred))
+ConfusionMatrixDisplay.from_predictions(
+    y_test,y_pred,cmap='Purples'
+)
+plt.show()
 
